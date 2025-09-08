@@ -1,0 +1,75 @@
+app:
+  name: "gin-boilerplate-api"
+  version: "V1"
+  env: "DEVELOPMENT"
+  host: "localhost"
+  port: "8080"
+  setup_timeout: 30
+  context_timeout: 60
+  swagger:
+    is_active: true
+    url: "localhost:8080"
+    base_path: "/api/v1"
+log:
+  level:
+    console: info
+    newrelic: error
+    file: error
+    platform: info
+    container: info
+  file:
+    path: ./logs/app.log
+    size: 100
+    age: 28
+    num: 7
+  output:
+    - file
+    - container
+postgresql:
+  host: "localhost"
+  port: 5432
+  name: "go-gin-boilerplate"
+  user: "postgres"
+  pass: ""
+  time_zone: "Asia/Jakarta"
+  timeout: 120
+  log_lvl: 4
+  sslmode: "disable"
+  ssl_root_cert: ""
+  ssl_key: ""
+  ssl_cert: ""
+  conn_max_idle_time: 300
+  conn_max_lifetime: 600
+  max_open_conns: 10
+  max_idle_conns: 10
+redis:
+  db: 0
+  host: "localhost"
+  port: 6379
+  pass: ""
+  pool_size: 10
+  max_idle_conns: 10
+  min_idle_conns: 2
+  max_active_conns: 10
+  conn_max_idle_time: 300
+  conn_max_lifetime: 600
+error_code:
+  tribe: "GIN"
+  service: "API"
+  codes:
+    "0":
+      message: "general error occur, please try again"
+      info: "general error"
+      http_status: 500
+    "1":
+      message: "invalid request"
+      info: "invalid json request"
+      http_status: 424
+    "2":
+      message: "invalid request, error appears when your request has invalid parameters"
+      info: "validation failed"
+      http_status: 424
+    "3":
+      message: "the data that your search is not found"
+      info: "data not found"
+      http_status: 404

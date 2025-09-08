@@ -24,9 +24,13 @@ profile.cov
 go.work
 go.work.sum
 
-# env file
+# Config file
 .env
+config.yml
 
 # Editor/IDE
-# .idea/
-# .vscode/
+.idea/
+.vscode/
+
+# Logs
+logs/

@@ -1,0 +1,104 @@
+definitions:
+  entity.UserResponse:
+    properties:
+      email:
+        type: string
+      id:
+        type: integer
+      name:
+        type: string
+    type: object
+  response.ResponseStd:
+    properties:
+      data: {}
+      error: {}
+      message:
+        type: string
+      metadata: {}
+    type: object
+host: localhost:8080
+info:
+  contact:
+    email: support@example.com
+    name: API Support
+    url: http://www.example.com/support
+  description: This is a production-ready REST API boilerplate built with Go, Gin
+    framework, GORM ORM, and PostgreSQL
+  license:
+    name: MIT
+    url: https://opensource.org/licenses/MIT
+  termsOfService: http://swagger.io/terms/
+  title: Gin Boilerplate API
+  version: "1.0"
+paths:
+  /api/v1/user/{id}:
+    get:
+      consumes:
+      - application/json
+      description: Get a single user by their ID
+      parameters:
+      - description: User ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Successfully retrieved user
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.ResponseStd'
+            - properties:
+                data:
+                  $ref: '#/definitions/entity.UserResponse'
+              type: object
+        "400":
+          description: Invalid user ID
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.ResponseStd'
+            - properties:
+                error:
+                  type: string
+              type: object
+        "401":
+          description: Unauthorized - Invalid API Key
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.ResponseStd'
+            - properties:
+                error:
+                  type: string
+              type: object
+        "404":
+          description: User not found
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.ResponseStd'
+            - properties:
+                error:
+                  type: string
+              type: object
+        "500":
+          description: Internal server error
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.ResponseStd'
+            - properties:
+                error:
+                  type: string
+              type: object
+      security:
+      - ApiKeyAuth: []
+      summary: Get user by ID
+      tags:
+      - users
+securityDefinitions:
+  ApiKeyAuth:
+    description: API Key for authentication
+    in: header
+    name: Authorization
+    type: apiKey
+swagger: "2.0"

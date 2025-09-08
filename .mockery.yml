@@ -1,0 +1,8 @@
+log-level: warn
+packages:
+  github.com/trianggadios/go-gin-boilerplate/internal/usecase:
+    config:
+      dir: "{{.InterfaceDir}}/mocks"
+      filename: "{{.InterfaceName}}.go"
+    interfaces:
+      UserRepository:
